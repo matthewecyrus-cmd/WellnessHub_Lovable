@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Employee Wellness Hub</title>
+<meta name="description" content="Monthly wellness programming, Tableside Activities, Lunch & Learn, and resources from your health coach.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c3aed'/%3E%3Cpath d='M20 34c0-7 5-12 12-12s12 5 12 12c0 8-12 16-12 16S20 42 20 34z' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#0f172a; --card:#111a2e; --line:#1f2a44;
+    --text:#e8eefc; --muted:#9aa6c2; --accent:#7c3aed; --accent2:#5b21b6;
+    --danger:#ef4444; --ok:#10b981;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:linear-gradient(180deg,var(--bg),#0a0f1d);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;min-height:100dvh;}
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+  .wrap.admin{max-width:960px}
+  header.hero{text-align:center;padding:24px 8px 28px}
+  .eyebrow{font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:clamp(28px,6vw,40px);margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+  .tag{color:var(--muted);font-weight:500;margin-bottom:14px}
+  .intro{color:#c6d0e8;max-width:480px;margin:0 auto;line-height:1.55}
+  .tiles{display:grid;gap:14px;margin-top:28px}
+  .tile{display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;
+    text-decoration:none;color:white;font-weight:700;font-size:17px;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .15s ease, filter .15s ease;
+    -webkit-tap-highlight-color:transparent;}
+  .tile:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .tile:active{transform:translateY(0);filter:brightness(.95)}
+  .tile .ico{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);
+    display:flex;align-items:center;justify-content:center;flex:0 0 40px}
+  .tile .ico svg{width:22px;height:22px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tile .arrow{margin-left:auto;opacity:.85}
+  .t-purple{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
+  .t-blue  {background:linear-gradient(135deg,#0ea5e9,#0369a1)}
+  .t-green {background:linear-gradient(135deg,#10b981,#047857)}
+  .t-amber {background:linear-gradient(135deg,#f59e0b,#b45309)}
+  .t-red   {background:linear-gradient(135deg,#ef4444,#991b1b)}
+  .t-indigo{background:linear-gradient(135deg,#3b82f6,#1e40af)}
+  .t-pink  {background:linear-gradient(135deg,#ec4899,#9d174d)}
+  .t-teal  {background:linear-gradient(135deg,#14b8a6,#0f766e)}
+  .t-slate {background:linear-gradient(135deg,#475569,#1e293b)}
+
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;
+    font-size:14px;margin-bottom:18px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.02)}
+  .back:hover{color:var(--text);border-color:#2c3a5e}
+  .page h2{font-size:clamp(22px,4.5vw,28px);margin:0 0 10px}
+  .page p{color:#c6d0e8;line-height:1.6}
+  .lead{color:var(--muted);text-align:center;margin:8px 0 22px}
+
+  .session{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+  .session .opt{font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .session .opt .num{display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:50%;background:var(--accent);color:white;font-weight:700;font-size:12px}
+  .session h3{margin:4px 0 10px;font-size:19px}
+  .meta{color:#c6d0e8;font-size:15px;margin:2px 0}
+  .meta strong{color:#fff}
+
+  .cal-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    margin-top:14px;padding:14px 16px;border-radius:12px;border:0;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-weight:700;font-size:16px;
+    cursor:pointer}
+  .cal-btn:active{filter:brightness(.95)}
+  .cal-btn svg{width:18px;height:18px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .btn-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:12px 18px;
+    border-radius:12px;background:var(--accent);color:white;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:15px}
+  .btn-link.alt{background:#1f2a44;border:1px solid #2c3a5e}
+  .btn-link.danger{background:var(--danger)}
+  .btn-link.ok{background:var(--ok)}
+  .btn-link.teal{background:#14b8a6}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}
+  .muted{color:var(--muted)}
+  footer.foot{margin-top:48px;padding-top:28px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px;position:relative}
+  footer.foot .who{color:var(--text);font-weight:700;margin:6px 0 4px}
+  footer.foot a{color:#c6d0e8;text-decoration:none;display:inline-block;margin:2px 8px}
+  .pill{display:inline-block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);
+    padding:4px 10px;border-radius:999px}
+
+  /* The hidden 5-tap dot */
+  .secret-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3a4664;
+    margin:18px auto 0;opacity:.55;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .secret-dot:active{opacity:.9}
+
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1f2a44;
+    color:#fff;padding:12px 18px;border-radius:12px;border:1px solid #2c3a5e;box-shadow:0 8px 24px rgba(0,0,0,.4);
+    opacity:0;transition:opacity .25s ease;font-size:14px;z-index:50;max-width:90%}
+  .toast.show{opacity:1}
+
+  /* admin */
+  .admin-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .admin-head .icon-box{width:48px;height:48px;border-radius:14px;background:var(--accent);
+    display:flex;align-items:center;justify-content:center;flex:0 0 48px;box-shadow:0 6px 20px rgba(124,58,237,.35)}
+  .admin-head .icon-box svg{width:24px;height:24px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .admin-head h2{margin:0;font-size:26px}
+  .admin-head .sub{color:var(--muted);font-size:14px;margin-top:2px}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .tab{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);
+    color:var(--muted);cursor:pointer;font-size:14px;font-weight:600}
+  .tab:hover{color:var(--text)}
+  .tab.active{background:var(--accent);color:white;border-color:transparent}
+
+  .panel-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px;gap:10px;flex-wrap:wrap}
+  .panel-head h3{margin:0;font-size:18px}
+  .panel-head .right{display:flex;gap:8px;flex-wrap:wrap}
+
+  label.field{display:block;margin:14px 0 6px;font-size:13px;color:var(--muted);font-weight:600}
+  input[type=text],input[type=email],input[type=tel],input[type=url],input[type=password],input[type=date],input[type=time],input[type=number],input[type=color],textarea,select{
+    width:100%;background:#0c1426;color:var(--text);border:1px solid #2c3a5e;border-radius:10px;
+    padding:11px 12px;font-size:15px;font-family:inherit;outline:none;transition:border-color .15s}
+  input[type=color]{height:44px;padding:4px;cursor:pointer}
+  input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+  textarea{min-height:90px;resize:vertical;line-height:1.5}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media (max-width:560px){.row,.row3{grid-template-columns:1fr}}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+  .item .item-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .item .item-head .title{font-weight:700;flex:1;min-width:0}
+  .item .item-head .meta{color:var(--muted);font-size:13px;margin:0}
+  .icon-btn{background:transparent;border:1px solid var(--line);color:var(--muted);
+    border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+  .icon-btn:hover{color:var(--text);border-color:#2c3a5e}
+  .icon-btn.danger:hover{color:#fff;background:var(--danger);border-color:var(--danger)}
+  .add-btn{margin-top:6px;background:transparent;border:1px dashed #2c3a5e;color:var(--muted);
+    border-radius:10px;padding:10px 14px;cursor:pointer;width:100%;font-size:14px}
+  .add-btn:hover{color:var(--text);border-color:var(--accent)}
+  .hint{font-size:12px;color:var(--muted);margin-top:4px}
+  .login-card{max-width:380px;margin:60px auto;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:28px}
+  .login-card h2{margin:0 0 6px}
+  .login-card p{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .toggle{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
+    font-size:12px;font-weight:700;letter-spacing:.04em;cursor:pointer;border:0}
+  .toggle.on{background:#10b98133;color:#10b981;border:1px solid #10b98155}
+  .toggle.off{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
+  .editor-block{display:none}
+  .editor-block.active{display:block}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .sw{width:34px;height:34px;border-radius:10px;cursor:pointer;border:2px solid transparent}
+  .sw.active{border-color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     CONFIG_START — editable content. Admin writes this block when
+     you click "Download updated hub".
+     ============================================================ -->
+<script id="hub-config" type="application/json">
+{
+  "monthTitle": "What's Happening in June",
+  "monthTagline": "Strength \u00b7 Safety \u00b7 Awareness",
+  "monthIntro": "This month, we're focusing on how physical strength, preventive care, and daily habits connect to keep you safe and operating at your best \u2014 both on and off the clock.",
+  "coach": {
+    "name": "Matthew Cyrus",
+    "email": "matthew.cyrus@paligentech.com",
+    "phone": "(469) 636-6066",
+    "phoneRaw": "4696366066"
+  },
+  "theme": {
+    "accent": "#7c3aed",
+    "accent2": "#5b21b6",
+    "bg": "#0b1220",
+    "card": "#111a2e"
+  },
+  "adminPasswordHash": "",
+  "sections": [
+    { "key":"tableside",     "label":"Tableside Activity",     "color":"t-purple", "icon":"cal",    "enabled":true },
+    { "key":"lunch",         "label":"Lunch & Learn",          "color":"t-blue",   "icon":"fork",   "enabled":true },
+    { "key":"resources",     "label":"Resources & Tip Sheets", "color":"t-green",  "icon":"doc",    "enabled":true },
+    { "key":"coaching",      "label":"Health Coaching",        "color":"t-amber",  "icon":"heart",  "enabled":true },
+    { "key":"safety",        "label":"National Safety Month",  "color":"t-red",    "icon":"shield", "enabled":true },
+    { "key":"mens",          "label":"Men's Health Month",     "color":"t-indigo", "icon":"user",   "enabled":true },
+    { "key":"announcements", "label":"Quick Announcements",    "color":"t-pink",   "icon":"bell",   "enabled":true }
+  ],
+  "tableside": {
+    "title": "Tension Relief with a Thera-Cane",
+    "description": "Learn how to use a Thera-Cane for self-myofascial release and tension relief.",
+    "sessions": [
+      { "id": "ts-2026-06-16-1030", "date": "2026-06-16", "start": "10:30", "end": "11:30", "offsetHours": -5, "location": "Bldg. 7 Breakroom",  "dayLabel": "Tuesday, June 16",  "timeLabel": "10:30 AM \u2013 11:30 AM CT" },
+      { "id": "ts-2026-06-16-1430", "date": "2026-06-16", "start": "14:30", "end": "15:30", "offsetHours": -5, "location": "Bldg. 7 Breakroom",  "dayLabel": "Tuesday, June 16",  "timeLabel": "2:30 PM \u2013 3:30 PM CT" },
+      { "id": "ts-2026-06-18-1030", "date": "2026-06-18", "start": "10:30", "end": "11:30", "offsetHours": -5, "location": "Bldg. 40 Breakroom", "dayLabel": "Thursday, June 18", "timeLabel": "10:30 AM \u2013 11:30 AM CT" },
+      { "id": "ts-2026-06-18-1430", "date": "2026-06-18", "start": "14:30", "end": "15:30", "offsetHours": -5, "location": "Bldg. 40 Breakroom", "dayLabel": "Thursday, June 18", "timeLabel": "2:30 PM \u2013 3:30 PM CT" }
+    ]
+  },
+  "lunch": {
+    "title": "Strength Reserve: Why It Matters More Than You Think",
+    "body": "Many of us don't notice our strength reserve disappearing until life starts feeling harder than it should. Join us at an upcoming Lunch & Learn to learn more.",
+    "rsvpText": "RSVP for the Lunch and Learn",
+    "recordingsNote": "Coming soon \u2014 check back after each Lunch & Learn."
+  },
+  "resources": [
+    { "title": "10 Ways Physical & Mental Health Connect", "description": "A practical guide to understanding how your physical and mental health work together.", "url": "" }
+  ],
+  "coaching": { "title": "1-on-1 Support to Focus on the Healthiest Next Step", "body": "Small steps now prevent bigger problems later. Health coaching is available to help you build a plan that fits your life.", "ctaLabel": "Schedule a Health Coaching Session", "ctaSubject": "Health Coaching Session Request" },
+  "safety":   { "title": "The Connection Between Health, Wellness, and Safety", "body": "Physical and mental health come to work with us. Recognizing that connection is key to doing your best work.", "ctaLabel": "Schedule a Session", "ctaSubject": "Safety + Wellness Coaching" },
+  "mens":     { "title": "Small steps now, fewer problems later", "body": "Men are often less likely to talk about health concerns or schedule preventive care \u2014 small steps now can prevent bigger problems later.", "ctaLabel": "Talk to Your Health Coach", "ctaSubject": "Men's Health Coaching" },
+  "announcements": [
+    { "title": "Welcome to the Wellness Hub", "body": "Stay up to date with the latest wellness news, upcoming events, and important reminders from your health coach." }
+  ]
+}
+</script>
+<!-- CONFIG_END -->
+
+<script>
+const CONFIG = JSON.parse(document.getElementById("hub-config").textContent);
+
+/* ---------- Draft state ---------- */
+const DRAFT_KEY = "wellness-hub-draft-v2";
+let DRAFT = loadDraft() || JSON.parse(JSON.stringify(CONFIG));
+let DRAFT_DIRTY = !!loadDraft();
+let ADMIN_UNLOCKED = false;
+let ADMIN_TAB = "sessions";
+let CONTENT_SECTION = "resources";
+
+function loadDraft(){ try{ const s=localStorage.getItem(DRAFT_KEY); return s?JSON.parse(s):null;}catch(e){return null;} }
+function saveDraft(){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(DRAFT)); DRAFT_DIRTY=true; updateDirty();}catch(e){} }
+function clearDraft(){ try{ localStorage.removeItem(DRAFT_KEY);}catch(e){} DRAFT_DIRTY=false; updateDirty(); }
+function updateDirty(){ const el=document.getElementById("draft-status"); if(el){ el.textContent=DRAFT_DIRTY?"Unsaved draft":"No unsaved changes"; el.style.color=DRAFT_DIRTY?"#fbbf24":"var(--muted)";} }
+
+async function sha256(s){
+  const buf = new TextEncoder().encode(s);
+  const hash = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+/* ---------- Theme application ---------- */
+function applyTheme(t){
+  if (!t) return;
+  const r = document.documentElement.style;
+  if (t.accent) r.setProperty("--accent", t.accent);
+  if (t.accent2) r.setProperty("--accent2", t.accent2);
+  if (t.bg) r.setProperty("--bg", t.bg);
+  if (t.card) r.setProperty("--card", t.card);
+}
+
+/* ---------- Routing ---------- */
+const SECTION_KEYS = ["tableside","lunch","resources","coaching","safety","mens","announcements"];
+const ROUTES = ["home","admin", ...SECTION_KEYS];
+function currentRoute(){ const h=(location.hash||"#home").slice(1); return ROUTES.includes(h)?h:"home"; }
+window.addEventListener("hashchange", render);
+window.addEventListener("DOMContentLoaded", ()=>{ applyTheme(CONFIG.theme); render(); });
+
+/* ---------- Calendar helpers ---------- */
+function pad(n){return String(n).padStart(2,"0")}
+function toUTC(dateISO,hhmm,off){const [y,m,d]=dateISO.split("-").map(Number);const [hh,mm]=hhmm.split(":").map(Number);return new Date(Date.UTC(y,m-1,d,hh-off,mm,0));}
+function fmtICS(dt){return dt.getUTCFullYear()+pad(dt.getUTCMonth()+1)+pad(dt.getUTCDate())+"T"+pad(dt.getUTCHours())+pad(dt.getUTCMinutes())+"00Z";}
+function escICS(s){return String(s).replace(/\\/g,"\\\\").replace(/\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;")}
+function buildICS(ev){return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//WellnessHub//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT","UID:"+(ev.id+"@wellnesshub"),"DTSTAMP:"+fmtICS(new Date()),"DTSTART:"+fmtICS(ev.startUTC),"DTEND:"+fmtICS(ev.endUTC),"SUMMARY:"+escICS(ev.title),"LOCATION:"+escICS(ev.location||""),"DESCRIPTION:"+escICS(ev.description||""),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Reminder","TRIGGER:-PT15M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");}
+function icsDataUri(ics){return "data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);}
+function isIOS(){const ua=navigator.userAgent||"";return /iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);}
+function isAndroid(){return /Android/i.test(navigator.userAgent||"");}
+function toast(msg,ms){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("show"),ms||3000);}
+
+function addToCalendar(s){
+  const ev={id:s.id,title:CONFIG.tableside.title,description:CONFIG.tableside.description,location:s.location,
+    startUTC:toUTC(s.date,s.start,s.offsetHours),endUTC:toUTC(s.date,s.end,s.offsetHours)};
+  const ics=buildICS(ev), dataUri=icsDataUri(ics);
+  if (isIOS()){ window.location.href=dataUri; return; }
+  if (isAndroid()){
+    const startMs=ev.startUTC.getTime(), endMs=ev.endUTC.getTime();
+    const intent="intent://insert/?title="+encodeURIComponent(ev.title)+"&description="+encodeURIComponent(ev.description)+"&eventLocation="+encodeURIComponent(ev.location)+"&beginTime="+startMs+"&endTime="+endMs+"#Intent;scheme=content;action=android.intent.action.INSERT;type=vnd.android.cursor.item/event;S.browser_fallback_url="+encodeURIComponent(dataUri)+";end";
+    window.location.href=intent; return;
+  }
+  const blob=new Blob([ics],{type:"text/calendar;charset=utf-8"});const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download=(s.id||"event")+".ics";document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500); toast("Calendar file downloaded — open it to add the event.");
+}
+
+/* ---------- Icons ---------- */
+const icons = {
+  cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>',
+  fork:'<svg viewBox="0 0 24 24"><path d="M7 3v8a3 3 0 0 0 6 0V3M10 11v10M17 3c-1 4-1 6 0 8v10"/></svg>',
+  doc:'<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M20 8.5a4.5 4.5 0 0 0-8-2 4.5 4.5 0 0 0-8 2c0 5 8 11 8 11s8-6 8-11z"/></svg>',
+  shield:'<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  bell:'<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/></svg>',
+  gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'
+};
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function nl2br(s){return esc(s).replace(/\n/g,"<br>")}
+
+function tile(sec){
+  return `<a class="tile ${sec.color}" href="#${sec.key}">
+    <span class="ico">${icons[sec.icon]||icons.doc}</span>
+    <span>${esc(sec.label)}</span>
+    <span class="arrow">${icons.arrow}</span>
+  </a>`;
+}
+function backLink(){ return `<a class="back" href="#home">← Back to hub</a>`; }
+function coachFooter(){
+  const c = CONFIG.coach;
+  return `<footer class="foot">
+    <div class="pill">Questions?</div>
+    <div class="who">${esc(c.name)}</div>
+    <div>
+      ${c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:""}
+      ${c.phoneRaw?`<a href="tel:${esc(c.phoneRaw)}">${esc(c.phone||c.phoneRaw)}</a>`:""}
+    </div>
+    <div class="secret-dot" id="secret-dot" title=""></div>
+  </footer>`;
+}
+
+/* ---------- Public pages ---------- */
+function viewHome(){
+  const tiles = (CONFIG.sections||[]).filter(s=>s.enabled!==false).map(tile).join("");
+  return `<header class="hero">
+    <div class="eyebrow">Employee Wellness Hub</div>
+    <h1>${esc(CONFIG.monthTitle)}</h1>
+    <div class="tag">${esc(CONFIG.monthTagline)}</div>
+    <p class="intro">${nl2br(CONFIG.monthIntro)}</p>
+  </header>
+  <nav class="tiles" aria-label="Sections">${tiles}</nav>
+  ${coachFooter()}`;
+}
+function viewTableside(){
+  const t = CONFIG.tableside;
+  const cards = (t.sessions||[]).map((s,i)=>`
+    <div class="session">
+      <div class="opt"><span class="num">${i+1}</span> Option ${i+1}</div>
+      <h3>${esc(t.title)}</h3>
+      <div class="meta"><strong>${esc(s.dayLabel)}</strong></div>
+      <div class="meta">${esc(s.timeLabel)}</div>
+      <div class="meta">${esc(s.location)}</div>
+      <button class="cal-btn" data-session="${esc(s.id)}">${icons.cal} Add to my calendar</button>
+    </div>`).join("");
+  return `${backLink()}<h2>Tableside Activity</h2>
+    <p class="lead">Pick a session that works for you. Tap <strong>Add to my calendar</strong> — your phone's calendar will open with the event ready to save.</p>
+    ${cards || `<div class="card muted">No sessions scheduled this month.</div>`}
+    ${coachFooter()}`;
+}
+function viewLunch(){
+  const l = CONFIG.lunch;
+  return `${backLink()}<h2>Lunch &amp; Learn</h2>
+    <div class="card">
+      <h3 style="margin-top:0">${esc(l.title)}</h3>
+      <p>${nl2br(l.body)}</p>
+      ${l.rsvpText?`<a class="btn-link" href="sms:${esc(CONFIG.coach.phoneRaw)}?&body=${encodeURIComponent(l.rsvpText)}">RSVP by Text</a>`:""}
+    </div>
+    <div class="card"><h3 style="margin-top:0">Past session recordings</h3><p class="muted">${esc(l.recordingsNote)}</p></div>
+    ${coachFooter()}`;
+}
+function viewResources(){
+  const items = (CONFIG.resources||[]).map(r=>`
+    <div class="card">
+      <h3 style="margin-top:0">${esc(r.title)}</h3>
+      <p>${nl2br(r.description)}</p>
+      ${r.url?`<a class="btn-link" href="${esc(r.url)}" target="_blank" rel="noopener">View / Download</a>`:`<span class="muted" style="font-size:13px">Link not set yet.</span>`}
+    </div>`).join("");
+  return `${backLink()}<h2>Resources &amp; Tip Sheets</h2>${items || `<div class="card muted">No resources posted this month.</div>`}${coachFooter()}`;
+}
+function viewSimple(key){
+  const s = CONFIG[key];
+  const sec = (CONFIG.sections||[]).find(x=>x.key===key) || {label:key};
+  return `${backLink()}<h2>${esc(sec.label)}</h2>
+    <div class="card">
+      <h3 style="margin-top:0">${esc(s.title)}</h3>
+      <p>${nl2br(s.body)}</p>
+      ${s.ctaLabel?`<a class="btn-link" href="mailto:${esc(CONFIG.coach.email)}?subject=${encodeURIComponent(s.ctaSubject||s.ctaLabel)}">${esc(s.ctaLabel)}</a>`:""}
+    </div>${coachFooter()}`;
+}
+function viewAnnouncements(){
+  const items = (CONFIG.announcements||[]).map(a=>`
+    <div class="card"><h3 style="margin-top:0">${esc(a.title)}</h3><p>${nl2br(a.body)}</p></div>`).join("");
+  return `${backLink()}<h2>Quick Announcements</h2>${items || `<div class="card muted">No announcements posted.</div>`}${coachFooter()}`;
+}
+
+/* ---------- Admin shell ---------- */
+function viewAdmin(){
+  if (!ADMIN_UNLOCKED) return viewAdminLogin();
+  return viewAdminEditor();
+}
+
+function viewAdminLogin(){
+  const first = !CONFIG.adminPasswordHash;
+  if (first){
+    return `<div class="login-card">
+      <h2>Set up admin password</h2>
+      <p>First time opening the admin. Choose a password — you'll use it to edit the hub. Don't lose it; no recovery.</p>
+      <label class="field">New password</label><input type="password" id="pw1" autocomplete="new-password" placeholder="At least 6 characters">
+      <label class="field">Confirm password</label><input type="password" id="pw2" autocomplete="new-password">
+      <div style="margin-top:18px;display:flex;gap:10px">
+        <button class="btn-link" id="pw-setup">Set password</button>
+        <a class="btn-link alt" href="#home">Cancel</a>
+      </div>
+    </div>`;
+  }
+  return `<div class="login-card">
+    <h2>Admin login</h2>
+    <p>Enter your admin password to edit the hub.</p>
+    <label class="field">Password</label><input type="password" id="pw" autocomplete="current-password">
+    <div style="margin-top:18px;display:flex;gap:10px">
+      <button class="btn-link" id="pw-login">Unlock</button>
+      <a class="btn-link alt" href="#home">Cancel</a>
+    </div>
+  </div>`;
+}
+
+function viewAdminEditor(){
+  const tabs = [
+    ["sessions","Sessions"],["sections","Sections"],["content","Content"],["settings","Settings"]
+  ].map(([k,l])=>`<button class="tab ${ADMIN_TAB===k?'active':''}" data-tab="${k}">${l}</button>`).join("");
+
+  return `
+    <a class="back" href="#home">← Back to Hub</a>
+    <div class="admin-head">
+      <div class="icon-box">${icons.gear}</div>
+      <div>
+        <h2>Admin Panel</h2>
+        <div class="sub">Manage your wellness hub content</div>
+      </div>
+      <div style="flex:1"></div>
+      <span id="draft-status" style="font-size:12px;color:var(--muted)">${DRAFT_DIRTY?'Unsaved draft':'No unsaved changes'}</span>
+      <button class="btn-link" id="download-btn">⬇ Download updated hub</button>
+    </div>
+    <div class="tabs">${tabs}</div>
+    <div id="tab-body"></div>
+  `;
+}
+
+/* ---------- Tab: Sessions ---------- */
+function tabSessions(){
+  const t = DRAFT.tableside;
+  return `<div class="panel-head">
+    <h3>Tableside Sessions</h3>
+    <div class="right"><button class="btn-link" id="add-session">+ Add Session</button></div>
+  </div>
+  <label class="field">Activity title (shown on every session card)</label>
+  <input type="text" data-bind="tableside.title" value="${esc(t.title)}">
+  <label class="field">Description (appears in the calendar event)</label>
+  <textarea data-bind="tableside.description">${esc(t.description)}</textarea>
+
+  <div id="sessions-list" style="margin-top:14px">
+  ${t.sessions.map((s,i)=>sessionRow(s,i)).join("")}
+  </div>`;
+}
+function sessionRow(s,i){
+  return `<div class="item" data-session-row data-idx="${i}">
+    <div class="item-head">
+      <div class="title">${esc(DRAFT.tableside.title)}</div>
+      <button class="icon-btn" data-edit-session>Edit</button>
+      <button class="icon-btn danger" data-remove-session>Delete</button>
+    </div>
+    <p class="meta">${esc(s.dayLabel||s.date)} · ${esc(s.timeLabel||(s.start+'–'+s.end))}<br>${esc(s.location||'')}</p>
+    <div class="editor-block" data-editor>
+      <div class="row">
+        <div><label class="field">Date</label><input type="date" data-sess="date" value="${esc(s.date)}"></div>
+        <div><label class="field">Day label</label><input type="text" data-sess="dayLabel" value="${esc(s.dayLabel)}"></div>
+      </div>
+      <div class="row3">
+        <div><label class="field">Start (24h)</label><input type="time" data-sess="start" value="${esc(s.start)}"></div>
+        <div><label class="field">End (24h)</label><input type="time" data-sess="end" value="${esc(s.end)}"></div>
+        <div><label class="field">Offset</label>
+          <select data-sess="offsetHours">
+            <option value="-5" ${s.offsetHours===-5?"selected":""}>−5 CDT</option>
+            <option value="-6" ${s.offsetHours===-6?"selected":""}>−6 CST</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div><label class="field">Time label</label><input type="text" data-sess="timeLabel" value="${esc(s.timeLabel)}"></div>
+        <div><label class="field">Location</label><input type="text" data-sess="location" value="${esc(s.location)}"></div>
+      </div>
+      <label class="field">Calendar event ID (unique)</label>
+      <input type="text" data-sess="id" value="${esc(s.id)}">
+    </div>
+  </div>`;
+}
+
+/* ---------- Tab: Sections (tile customization) ---------- */
+const TILE_COLORS = ["t-purple","t-blue","t-green","t-amber","t-red","t-indigo","t-pink","t-teal","t-slate"];
+const TILE_COLOR_HEX = {"t-purple":"#7c3aed","t-blue":"#0ea5e9","t-green":"#10b981","t-amber":"#f59e0b","t-red":"#ef4444","t-indigo":"#3b82f6","t-pink":"#ec4899","t-teal":"#14b8a6","t-slate":"#475569"};
+const ICON_KEYS = ["cal","fork","doc","heart","shield","user","bell"];
+
+function tabSections(){
+  return `<div class="panel-head"><h3>Hub Tiles — label, color, icon, order, visibility</h3></div>
+    <p class="muted" style="font-size:13px;margin:0 0 10px">These are the buttons on your home screen. Drag the ↑ ↓ arrows to reorder, toggle to hide.</p>
+    <div id="sections-list">
+    ${DRAFT.sections.map((s,i)=>sectionRow(s,i)).join("")}
+    </div>`;
+}
+function sectionRow(s,i){
+  const swatches = TILE_COLORS.map(c=>`<span class="sw ${s.color===c?'active':''}" data-color="${c}" style="background:${TILE_COLOR_HEX[c]}"></span>`).join("");
+  const iconOpts = ICON_KEYS.map(k=>`<option value="${k}" ${s.icon===k?'selected':''}>${k}</option>`).join("");
+  return `<div class="item" data-section-row data-idx="${i}">
+    <div class="item-head">
+      <div class="title">${esc(s.label)}</div>
+      <button class="icon-btn" data-move="-1" title="Up">↑</button>
+      <button class="icon-btn" data-move="1" title="Down">↓</button>
+      <button class="toggle ${s.enabled!==false?'on':'off'}" data-toggle-enabled>${s.enabled!==false?'On':'Off'}</button>
+    </div>
+    <div class="row">
+      <div><label class="field">Tile label</label><input type="text" data-sec="label" value="${esc(s.label)}"></div>
+      <div><label class="field">Icon</label><select data-sec="icon">${iconOpts}</select></div>
+    </div>
+    <label class="field">Color</label>
+    <div class="swatches">${swatches}</div>
+  </div>`;
+}
+
+/* ---------- Tab: Content (Manus-style per-section editor) ---------- */
+function tabContent(){
+  const opts = DRAFT.sections.map(s=>`<option value="${s.key}" ${CONTENT_SECTION===s.key?'selected':''}>${esc(s.label)}</option>`).join("");
+  return `<div class="panel-head"><h3>Section Content</h3></div>
+    <select id="content-section-pick">${opts}</select>
+    <div id="content-body" style="margin-top:14px">${contentEditor(CONTENT_SECTION)}</div>`;
+}
+function contentEditor(key){
+  if (key === "tableside"){
+    return `<p class="muted" style="font-size:13px">Use the <strong>Sessions</strong> tab to manage Tableside session dates and locations.</p>
+    <label class="field">Activity title</label><input type="text" data-bind="tableside.title" value="${esc(DRAFT.tableside.title)}">
+    <label class="field">Description</label><textarea data-bind="tableside.description">${esc(DRAFT.tableside.description)}</textarea>`;
+  }
+  if (key === "lunch"){
+    const l = DRAFT.lunch;
+    return `<label class="field">Topic title</label><input type="text" data-bind="lunch.title" value="${esc(l.title)}">
+      <label class="field">Body</label><textarea data-bind="lunch.body">${esc(l.body)}</textarea>
+      <label class="field">RSVP text message body (leave blank to hide RSVP button)</label>
+      <input type="text" data-bind="lunch.rsvpText" value="${esc(l.rsvpText)}">
+      <label class="field">Recordings note</label>
+      <input type="text" data-bind="lunch.recordingsNote" value="${esc(l.recordingsNote)}">`;
+  }
+  if (key === "resources"){
+    return `<div class="panel-head"><h3 style="font-size:15px">Resource blocks</h3>
+      <div class="right"><button class="btn-link" id="add-resource">+ Add Content Block</button></div></div>
+      <div id="resources-list">${DRAFT.resources.map((r,i)=>resourceRow(r,i)).join("")}</div>`;
+  }
+  if (key === "announcements"){
+    return `<div class="panel-head"><h3 style="font-size:15px">Announcement blocks</h3>
+      <div class="right"><button class="btn-link" id="add-ann">+ Add Content Block</button></div></div>
+      <div id="ann-list">${DRAFT.announcements.map((a,i)=>annRow(a,i)).join("")}</div>`;
+  }
+  // simple (coaching/safety/mens)
+  const s = DRAFT[key];
+  return `<label class="field">Title</label><input type="text" data-bind="${key}.title" value="${esc(s.title)}">
+    <label class="field">Body</label><textarea data-bind="${key}.body">${esc(s.body)}</textarea>
+    <div class="row">
+      <div><label class="field">Button label (blank = hide)</label><input type="text" data-bind="${key}.ctaLabel" value="${esc(s.ctaLabel||'')}"></div>
+      <div><label class="field">Email subject</label><input type="text" data-bind="${key}.ctaSubject" value="${esc(s.ctaSubject||'')}"></div>
+    </div>`;
+}
+function resourceRow(r,i){
+  return `<div class="item" data-resource-row data-idx="${i}">
+    <div class="item-head"><div class="title">${esc(r.title||'Untitled')}</div>
+      <button class="toggle on" disabled>On</button>
+      <button class="icon-btn danger" data-remove-resource>Delete</button></div>
+    <label class="field">Title</label><input type="text" data-res="title" value="${esc(r.title)}">
+    <label class="field">Description</label><textarea data-res="description">${esc(r.description)}</textarea>
+    <label class="field">Link (paste PDF or share URL)</label>
+    <input type="url" data-res="url" value="${esc(r.url||'')}" placeholder="https://...">
+  </div>`;
+}
+function annRow(a,i){
+  return `<div class="item" data-ann-row data-idx="${i}">
+    <div class="item-head"><div class="title">${esc(a.title||'Untitled')}</div>
+      <button class="icon-btn danger" data-remove-ann>Delete</button></div>
+    <label class="field">Title</label><input type="text" data-ann="title" value="${esc(a.title)}">
+    <label class="field">Body</label><textarea data-ann="body">${esc(a.body)}</textarea>
+  </div>`;
+}
+
+/* ---------- Tab: Settings ---------- */
+function tabSettings(){
+  const c = DRAFT.coach;
+  const t = DRAFT.theme || {};
+  return `<div class="panel-head"><h3>Hub header text</h3></div>
+    <label class="field">Month title</label><input type="text" data-bind="monthTitle" value="${esc(DRAFT.monthTitle)}">
+    <label class="field">Tagline</label><input type="text" data-bind="monthTagline" value="${esc(DRAFT.monthTagline)}">
+    <label class="field">Intro paragraph</label><textarea data-bind="monthIntro">${esc(DRAFT.monthIntro)}</textarea>
+
+    <div class="panel-head" style="margin-top:24px"><h3>Theme colors</h3></div>
+    <p class="muted" style="font-size:13px;margin:0 0 8px">These change the look of buttons, the page background, and cards across the whole hub.</p>
+    <div class="row">
+      <div><label class="field">Primary accent</label><input type="color" data-theme="accent" value="${esc(t.accent||'#7c3aed')}"></div>
+      <div><label class="field">Accent (darker)</label><input type="color" data-theme="accent2" value="${esc(t.accent2||'#5b21b6')}"></div>
+    </div>
+    <div class="row">
+      <div><label class="field">Page background</label><input type="color" data-theme="bg" value="${esc(t.bg||'#0b1220')}"></div>
+      <div><label class="field">Card background</label><input type="color" data-theme="card" value="${esc(t.card||'#111a2e')}"></div>
+    </div>
+
+    <div class="panel-head" style="margin-top:24px"><h3>Health coach contact</h3></div>
+    <div class="row">
+      <div><label class="field">Name</label><input type="text" data-bind="coach.name" value="${esc(c.name)}"></div>
+      <div><label class="field">Email</label><input type="email" data-bind="coach.email" value="${esc(c.email)}"></div>
+    </div>
+    <div class="row">
+      <div><label class="field">Phone (display)</label><input type="text" data-bind="coach.phone" value="${esc(c.phone)}"></div>
+      <div><label class="field">Phone (digits only)</label><input type="text" data-bind="coach.phoneRaw" value="${esc(c.phoneRaw)}"></div>
+    </div>
+
+    <div class="panel-head" style="margin-top:24px"><h3>Admin password</h3></div>
+    <div class="row">
+      <div><label class="field">New password</label><input type="password" id="new-pw" autocomplete="new-password"></div>
+      <div><label class="field">Confirm</label><input type="password" id="new-pw2" autocomplete="new-password"></div>
+    </div>
+    <button class="icon-btn" id="change-pw" style="margin-top:12px">Update password</button>
+
+    <div class="panel-head" style="margin-top:24px"><h3>How to publish your changes</h3></div>
+    <ol style="line-height:1.7;color:#c6d0e8">
+      <li>Click <strong>⬇ Download updated hub</strong> in the top bar.</li>
+      <li>Go to your host — GitHub: open the repo, click <code>index.html</code>, then the pencil → upload the new file → Commit changes.</li>
+      <li>Refresh the live page in ~30 seconds. Done.</li>
+    </ol>
+    <p class="muted" style="font-size:13px">Edits auto-save as a draft in this browser so you can return later. The draft clears after a successful download.</p>`;
+}
+
+/* ---------- Wiring ---------- */
+function setByPath(obj, path, val){
+  const parts = path.split("."); let o=obj;
+  for (let i=0;i<parts.length-1;i++) o = o[parts[i]];
+  o[parts[parts.length-1]] = val;
+}
+
+function renderTab(){
+  const body = document.getElementById("tab-body");
+  if (!body) return;
+  if (ADMIN_TAB==="sessions") body.innerHTML = tabSessions();
+  else if (ADMIN_TAB==="sections") body.innerHTML = tabSections();
+  else if (ADMIN_TAB==="content") body.innerHTML = tabContent();
+  else body.innerHTML = tabSettings();
+  wireTab();
+}
+
+function wireTopBar(){
+  document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click", ()=>{
+    ADMIN_TAB = b.dataset.tab;
+    document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active", x===b));
+    renderTab();
+  }));
+  document.getElementById("download-btn").addEventListener("click", e=>{ e.preventDefault(); downloadUpdatedHub(); });
+}
+
+function wireBindings(root){
+  root.querySelectorAll("[data-bind]").forEach(el=>{
+    el.addEventListener("input", ()=>{
+      setByPath(DRAFT, el.dataset.bind, el.value);
+      saveDraft();
+    });
+  });
+}
+
+function wireTab(){
+  const root = document.getElementById("tab-body");
+  wireBindings(root);
+
+  if (ADMIN_TAB==="sessions"){
+    root.querySelectorAll("[data-edit-session]").forEach(b=>b.addEventListener("click", ()=>{
+      const ed = b.closest("[data-session-row]").querySelector("[data-editor]");
+      ed.classList.toggle("active");
+    }));
+    root.querySelectorAll("[data-session-row] [data-sess]").forEach(i=>i.addEventListener("input", ()=>{
+      const row = i.closest("[data-session-row]"); const idx = +row.dataset.idx;
+      let v = i.value; if (i.dataset.sess==="offsetHours") v = Number(v);
+      DRAFT.tableside.sessions[idx][i.dataset.sess] = v; saveDraft();
+    }));
+    root.querySelectorAll("[data-remove-session]").forEach(b=>b.addEventListener("click", ()=>{
+      const idx = +b.closest("[data-session-row]").dataset.idx;
+      DRAFT.tableside.sessions.splice(idx,1); saveDraft(); renderTab();
+    }));
+    document.getElementById("add-session").addEventListener("click", ()=>{
+      const iso = new Date().toISOString().slice(0,10);
+      DRAFT.tableside.sessions.push({id:"ts-"+iso+"-"+Math.random().toString(36).slice(2,6),
+        date:iso,start:"10:30",end:"11:30",offsetHours:-5,location:"",dayLabel:"",timeLabel:""});
+      saveDraft(); renderTab();
+    });
+  }
+
+  if (ADMIN_TAB==="sections"){
+    root.querySelectorAll("[data-section-row]").forEach(row=>{
+      const idx = +row.dataset.idx;
+      row.querySelectorAll("[data-sec]").forEach(i=>i.addEventListener("input", ()=>{
+        DRAFT.sections[idx][i.dataset.sec] = i.value; saveDraft();
+        row.querySelector(".title").textContent = DRAFT.sections[idx].label;
+      }));
+      row.querySelectorAll(".sw").forEach(sw=>sw.addEventListener("click", ()=>{
+        DRAFT.sections[idx].color = sw.dataset.color; saveDraft();
+        row.querySelectorAll(".sw").forEach(x=>x.classList.toggle("active", x===sw));
+      }));
+      row.querySelector("[data-toggle-enabled]").addEventListener("click", ()=>{
+        DRAFT.sections[idx].enabled = !(DRAFT.sections[idx].enabled!==false);
+        saveDraft(); renderTab();
+      });
+      row.querySelectorAll("[data-move]").forEach(b=>b.addEventListener("click", ()=>{
+        const d = +b.dataset.move; const j = idx+d;
+        if (j<0||j>=DRAFT.sections.length) return;
+        const [it] = DRAFT.sections.splice(idx,1); DRAFT.sections.splice(j,0,it);
+        saveDraft(); renderTab();
+      }));
+    });
+  }
+
+  if (ADMIN_TAB==="content"){
+    document.getElementById("content-section-pick").addEventListener("change", e=>{
+      CONTENT_SECTION = e.target.value;
+      document.getElementById("content-body").innerHTML = contentEditor(CONTENT_SECTION);
+      wireTab();
+    });
+    // resources
+    root.querySelectorAll("[data-resource-row] [data-res]").forEach(i=>i.addEventListener("input", ()=>{
+      const idx = +i.closest("[data-resource-row]").dataset.idx;
+      DRAFT.resources[idx][i.dataset.res] = i.value; saveDraft();
+      const t = i.closest("[data-resource-row]").querySelector(".title");
+      if (i.dataset.res==="title") t.textContent = i.value || "Untitled";
+    }));
+    root.querySelectorAll("[data-remove-resource]").forEach(b=>b.addEventListener("click", ()=>{
+      const idx = +b.closest("[data-resource-row]").dataset.idx;
+      DRAFT.resources.splice(idx,1); saveDraft(); renderTab();
+    }));
+    const ar = document.getElementById("add-resource");
+    if (ar) ar.addEventListener("click", ()=>{ DRAFT.resources.push({title:"New resource",description:"",url:""}); saveDraft(); renderTab(); });
+    // announcements
+    root.querySelectorAll("[data-ann-row] [data-ann]").forEach(i=>i.addEventListener("input", ()=>{
+      const idx = +i.closest("[data-ann-row]").dataset.idx;
+      DRAFT.announcements[idx][i.dataset.ann] = i.value; saveDraft();
+      const t = i.closest("[data-ann-row]").querySelector(".title");
+      if (i.dataset.ann==="title") t.textContent = i.value || "Untitled";
+    }));
+    root.querySelectorAll("[data-remove-ann]").forEach(b=>b.addEventListener("click", ()=>{
+      const idx = +b.closest("[data-ann-row]").dataset.idx;
+      DRAFT.announcements.splice(idx,1); saveDraft(); renderTab();
+    }));
+    const aa = document.getElementById("add-ann");
+    if (aa) aa.addEventListener("click", ()=>{ DRAFT.announcements.push({title:"New announcement",body:""}); saveDraft(); renderTab(); });
+  }
+
+  if (ADMIN_TAB==="settings"){
+    root.querySelectorAll("[data-theme]").forEach(i=>i.addEventListener("input", ()=>{
+      DRAFT.theme = DRAFT.theme||{}; DRAFT.theme[i.dataset.theme] = i.value;
+      applyTheme(DRAFT.theme); saveDraft();
+    }));
+    const cp = document.getElementById("change-pw");
+    if (cp) cp.addEventListener("click", async ()=>{
+      const a = document.getElementById("new-pw").value;
+      const b = document.getElementById("new-pw2").value;
+      if (!a){toast("Enter a new password.");return;}
+      if (a.length<6){toast("Password must be at least 6 characters.");return;}
+      if (a!==b){toast("Passwords don't match.");return;}
+      DRAFT.adminPasswordHash = await sha256(a); saveDraft();
+      document.getElementById("new-pw").value=""; document.getElementById("new-pw2").value="";
+      toast("Password updated in draft. Click Download updated hub to save.");
+    });
+  }
+}
+
+async function wireAdminLogin(){
+  const first = !CONFIG.adminPasswordHash;
+  if (first){
+    document.getElementById("pw-setup").addEventListener("click", async ()=>{
+      const a = document.getElementById("pw1").value, b = document.getElementById("pw2").value;
+      if (a.length<6){toast("Password must be at least 6 characters.");return;}
+      if (a!==b){toast("Passwords don't match.");return;}
+      DRAFT.adminPasswordHash = await sha256(a); CONFIG.adminPasswordHash = DRAFT.adminPasswordHash;
+      saveDraft(); ADMIN_UNLOCKED = true; toast("Password set.",3000); render();
+    });
+  } else {
+    const tryLogin = async ()=>{
+      const pw = document.getElementById("pw").value;
+      const h = await sha256(pw);
+      if (h === CONFIG.adminPasswordHash){ ADMIN_UNLOCKED = true; render(); }
+      else toast("Wrong password.");
+    };
+    document.getElementById("pw-login").addEventListener("click", tryLogin);
+    document.getElementById("pw").addEventListener("keydown", e=>{ if(e.key==="Enter") tryLogin(); });
+    document.getElementById("pw").focus();
+  }
+}
+
+/* ---------- Download updated HTML ---------- */
+async function downloadUpdatedHub(){
+  try {
+    let html;
+    try { const res = await fetch(location.href,{cache:"no-store"}); html = await res.text(); }
+    catch(e){ html = "<!doctype html>\n<html lang=\"en\">\n"+document.documentElement.outerHTML.replace(/^<html[^>]*>/,"").replace(/<\/html>\s*$/,"")+"\n</html>"; }
+    const newJson = JSON.stringify(DRAFT, null, 2);
+    const open = '<script id="hub-config" type="application/json">';
+    const close = '<\/script>';
+    const startIdx = html.indexOf(open);
+    if (startIdx===-1) throw new Error("Config block not found.");
+    const endIdx = html.indexOf(close, startIdx);
+    if (endIdx===-1) throw new Error("End of config block not found.");
+    const updated = html.slice(0, startIdx+open.length) + "\n" + newJson + "\n" + html.slice(endIdx);
+    const blob = new Blob([updated],{type:"text/html;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href=url; a.download="index.html";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    Object.assign(CONFIG, JSON.parse(JSON.stringify(DRAFT)));
+    clearDraft();
+    toast("Downloaded index.html — upload it to your host to publish.",5000);
+  } catch(err){
+    console.error(err);
+    alert("Couldn't generate the file: "+err.message+"\n\nIf you opened the file by double-clicking it locally, upload to your host first and edit from there.");
+  }
+}
+
+/* ---------- 5-tap secret dot ---------- */
+let TAP_COUNT = 0, TAP_TIMER = null;
+function wireSecretDot(){
+  const dot = document.getElementById("secret-dot");
+  if (!dot) return;
+  dot.addEventListener("click", ()=>{
+    TAP_COUNT++;
+    clearTimeout(TAP_TIMER);
+    TAP_TIMER = setTimeout(()=>{ TAP_COUNT = 0; }, 2000);
+    if (TAP_COUNT >= 5){ TAP_COUNT = 0; location.hash = "#admin"; }
+  });
+}
+
+/* ---------- Render ---------- */
+async function render(){
+  const r = currentRoute();
+  const app = document.getElementById("app");
+  app.parentElement.classList.toggle("admin", r==="admin" && ADMIN_UNLOCKED);
+  switch(r){
+    case "tableside": app.innerHTML = viewTableside(); break;
+    case "lunch": app.innerHTML = viewLunch(); break;
+    case "resources": app.innerHTML = viewResources(); break;
+    case "coaching":
+    case "safety":
+    case "mens": app.innerHTML = viewSimple(r); break;
+    case "announcements": app.innerHTML = viewAnnouncements(); break;
+    case "admin":
+      app.innerHTML = viewAdmin();
+      if (ADMIN_UNLOCKED){ wireTopBar(); renderTab(); }
+      else wireAdminLogin();
+      break;
+    default: app.innerHTML = viewHome();
+  }
+  document.querySelectorAll(".cal-btn[data-session]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const s = CONFIG.tableside.sessions.find(x=>x.id===btn.getAttribute("data-session"));
+      if (s) addToCalendar(s);
+    });
+  });
+  wireSecretDot();
+  if (r!=="admin") window.scrollTo({top:0, behavior:"instant" in window?"instant":"auto"});
+}
+</script>
+</body>
+</html>
